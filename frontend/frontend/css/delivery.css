@@ -1,0 +1,1348 @@
+/* Delivery Page Styles */
+@import 'common.css';
+@import 'section-common.css';
+
+:root {
+    --primary-color: #4a90e2;
+    --secondary-color: #357abd;
+    --success-color: #28a745;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --light-gray: #f8f9fa;
+    --border-color: #dee2e6;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fa;
+}
+
+/* Navigation */
+nav {
+    background: white;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+nav h1 {
+    margin: 0;
+    color: #333;
+    font-size: 1.5rem;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: flex;
+    gap: 1.5rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: #666;
+    font-weight: 500;
+    padding: 0.5rem 0;
+    transition: color 0.3s ease;
+}
+
+nav a:hover, nav a.active {
+    color: var(--primary-color);
+}
+
+/* Main Container */
+.container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.container h1 {
+    color: #333;
+    margin-bottom: 1.5rem;
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.tab-button {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    background: var(--light-gray);
+    color: #666;
+    cursor: pointer;
+    font-size: 1rem;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.tab-button:hover {
+    background: #e9ecef;
+}
+
+.tab-button.active {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* Tab Content */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Content Header */
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.content-header h2 {
+    margin: 0;
+    color: #333;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Search Box */
+.search-box {
+    position: relative;
+    width: 300px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 0.75rem;
+    padding-right: 2.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.search-box i {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666;
+}
+
+/* Content Body */
+.content-body {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+}
+
+/* Cards */
+.card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1.5rem;
+}
+
+.card-header {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-header h3 {
+    margin: 0;
+    color: #333;
+    font-size: 1.2rem;
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+/* Forms */
+.form-section {
+    margin-bottom: 2rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #333;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+}
+
+/* Buttons */
+.btn-primary,
+.btn-secondary,
+.refresh-btn,
+.location-btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background-color 0.3s ease;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--secondary-color);
+}
+
+.btn-secondary {
+    background: var(--light-gray);
+    color: #333;
+}
+
+.btn-secondary:hover {
+    background: #e9ecef;
+}
+
+.refresh-btn {
+    background: var(--light-gray);
+    color: #333;
+}
+
+.refresh-btn:hover {
+    background: #e9ecef;
+}
+
+.location-btn {
+    background: var(--warning-color);
+    color: #333;
+}
+
+.location-btn:hover {
+    background: #e0a800;
+}
+
+/* Tables */
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background: var(--light-gray);
+    font-weight: 600;
+    color: #333;
+}
+
+tr:hover {
+    background: var(--light-gray);
+}
+
+/* Toggle Switch */
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-switch label {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 24px;
+}
+
+.toggle-switch label:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+.toggle-switch input:checked + label {
+    background-color: var(--primary-color);
+}
+
+.toggle-switch input:checked + label:before {
+    transform: translateX(26px);
+}
+
+/* Location Status */
+.location-status {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: #666;
+}
+
+/* Status Counters */
+.status-counters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.status-card {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    border-radius: 8px;
+    background: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.status-card i {
+    font-size: 2rem;
+    margin-right: 1rem;
+}
+
+.status-info h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: #666;
+}
+
+.status-info p {
+    margin: 0.25rem 0 0;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.status-card.pending {
+    border-left: 4px solid #FFA500;
+}
+
+.status-card.pending i {
+    color: #FFA500;
+}
+
+.status-card.in-progress {
+    border-left: 4px solid #4169E1;
+}
+
+.status-card.in-progress i {
+    color: #4169E1;
+}
+
+.status-card.delivered {
+    border-left: 4px solid #32CD32;
+}
+
+.status-card.delivered i {
+    color: #32CD32;
+}
+
+.status-card.cancelled {
+    border-left: 4px solid #FF0000;
+}
+
+.status-card.cancelled i {
+    color: #FF0000;
+}
+
+/* Map Container */
+.map-container {
+    position: relative;
+    height: 500px;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#deliveryMap {
+    height: 100%;
+    width: 100%;
+}
+
+.map-controls {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    gap: 8px;
+    z-index: 1000;
+}
+
+.map-btn {
+    background: white;
+    border: none;
+    border-radius: 4px;
+    padding: 8px;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease;
+}
+
+.map-btn:hover {
+    background: #f8f9fa;
+    transform: translateY(-1px);
+}
+
+/* Time Slots */
+.time-slots-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.time-slot {
+    background: white;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+.time-slot.available {
+    cursor: pointer;
+}
+
+.time-slot.available:hover {
+    border-color: #4169E1;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.time-slot.unavailable {
+    opacity: 0.6;
+    background: #f8f9fa;
+}
+
+.time-slot.selected {
+    border-color: #4169E1;
+    background: #e3f2fd;
+}
+
+.slot-time {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.slot-details {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.select-slot-btn {
+    background: #4169E1;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 0.5rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.select-slot-btn:hover {
+    background: #3151b0;
+}
+
+/* Route Optimization */
+.optimized-route {
+    margin-top: 2rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.route-summary {
+    padding: 1.5rem;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.route-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #666;
+}
+
+.stat i {
+    color: #4169E1;
+    font-size: 1.2rem;
+}
+
+.route-steps {
+    padding: 1.5rem;
+}
+
+.route-step {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.route-step:last-child {
+    border-bottom: none;
+}
+
+.step-number {
+    background: #4169E1;
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.step-details {
+    flex: 1;
+}
+
+.step-address {
+    font-weight: 500;
+    color: #333;
+}
+
+.step-time {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Analytics */
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.analytics-card {
+    background: white;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.analytics-card h3 {
+    margin: 0 0 1rem;
+    color: #333;
+    font-size: 1.1rem;
+}
+
+.analytics-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.summary-card {
+    background: white;
+    border-radius: 8px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.summary-card i {
+    font-size: 2rem;
+    color: #4169E1;
+}
+
+.summary-content h4 {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.summary-content p {
+    margin: 0.5rem 0 0;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Status Groups */
+.status-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.status-group {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.group-header {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.group-header:hover {
+    background: #f8f9fa;
+}
+
+.group-header i {
+    font-size: 1.2rem;
+    margin-right: 0.5rem;
+}
+
+.group-header h4 {
+    margin: 0;
+    flex: 1;
+}
+
+.count {
+    background: #e9ecef;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.group-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.status-group.expanded .group-content {
+    max-height: 500px;
+}
+
+/* Delivery Point Items */
+.delivery-point-item {
+    padding: 1rem;
+    border-bottom: 1px solid #e9ecef;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.delivery-point-item:hover {
+    background: #f8f9fa;
+}
+
+.delivery-point-item.active {
+    background: #e3f2fd;
+}
+
+.delivery-point-item h5 {
+    margin: 0 0 0.5rem;
+    color: #333;
+}
+
+.delivery-point-item p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.delivery-point-item .eta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: #4169E1;
+}
+
+/* Status Colors */
+.status-group.pending .group-header {
+    background: #fff3e0;
+}
+
+.status-group.pending .group-header i {
+    color: #FFA500;
+}
+
+.status-group.in-progress .group-header {
+    background: #e3f2fd;
+}
+
+.status-group.in-progress .group-header i {
+    color: #4169E1;
+}
+
+.status-group.delivered .group-header {
+    background: #e8f5e9;
+}
+
+.status-group.delivered .group-header i {
+    color: #32CD32;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .content-body {
+        grid-template-columns: 1fr;
+    }
+    
+    .search-box {
+        width: 100%;
+    }
+    
+    .tabs {
+        flex-direction: column;
+    }
+    
+    .tab-button {
+        width: 100%;
+    }
+    
+    .form-group input,
+    .form-group select {
+        font-size: 16px; /* Prevents zoom on mobile */
+    }
+
+    .status-counters {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .delivery-map {
+        height: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .status-counters {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Route Popups */
+.route-popup {
+    padding: 0.5rem;
+    min-width: 250px;
+}
+
+.route-popup h3 {
+    margin: 0 0 0.5rem;
+    color: #333;
+    font-size: 1rem;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 0.5rem;
+}
+
+.route-popup p {
+    margin: 0.25rem 0;
+    font-size: 0.875rem;
+    color: #666;
+}
+
+.route-popup strong {
+    color: #333;
+}
+
+.route-popup.optimized h3 {
+    color: #32CD32;
+    border-bottom-color: #32CD32;
+}
+
+/* Route Lines */
+.leaflet-interactive {
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.leaflet-interactive:hover {
+    opacity: 1 !important;
+}
+
+/* Route Layer Control */
+.leaflet-control-layers {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.leaflet-control-layers-group-name {
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.leaflet-control-layers-group {
+    margin-bottom: 1rem;
+}
+
+.leaflet-control-layers-group label {
+    display: flex;
+    align-items: center;
+    margin: 0.25rem 0;
+}
+
+.leaflet-control-layers-group label input {
+    margin-right: 0.5rem;
+}
+
+/* Route Status Indicators */
+.route-status {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 0.5rem;
+}
+
+.route-status.active {
+    background-color: #4169E1;
+}
+
+.route-status.completed {
+    background-color: #808080;
+}
+
+.route-status.optimized {
+    background-color: #32CD32;
+}
+
+/* Map Layout */
+.map-layout {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Delivery Sidebar */
+.delivery-sidebar {
+    width: 300px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    height: 500px;
+}
+
+.sidebar-header {
+    padding: 1rem;
+    border-bottom: 1px solid #eee;
+}
+
+.sidebar-header h3 {
+    margin: 0 0 1rem;
+    color: #333;
+    font-size: 1.1rem;
+}
+
+.sidebar-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.5rem;
+}
+
+/* Status Groups */
+.status-group {
+    margin-bottom: 1rem;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.group-header {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem;
+    background: #f8f9fa;
+    cursor: pointer;
+}
+
+.group-header i {
+    margin-right: 0.5rem;
+    font-size: 1rem;
+}
+
+.group-header h4 {
+    margin: 0;
+    flex: 1;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.group-header .count {
+    background: #fff;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.group-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.status-group.expanded .group-content {
+    max-height: 500px;
+}
+
+/* Delivery Point Items */
+.delivery-point-item {
+    padding: 0.75rem;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.delivery-point-item:hover {
+    background-color: #f8f9fa;
+}
+
+.delivery-point-item.active {
+    background-color: #e9ecef;
+}
+
+.delivery-point-item h5 {
+    margin: 0 0 0.25rem;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.delivery-point-item p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.delivery-point-item .eta {
+    display: flex;
+    align-items: center;
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.delivery-point-item .eta i {
+    margin-right: 0.25rem;
+    color: #4169E1;
+}
+
+/* Status Group Colors */
+.status-group.pending .group-header {
+    background-color: #fff3e0;
+}
+
+.status-group.pending .group-header i {
+    color: #FFA500;
+}
+
+.status-group.in-progress .group-header {
+    background-color: #e3f2fd;
+}
+
+.status-group.in-progress .group-header i {
+    color: #4169E1;
+}
+
+.status-group.delivered .group-header {
+    background-color: #e8f5e9;
+}
+
+.status-group.delivered .group-header i {
+    color: #32CD32;
+}
+
+.status-group.cancelled .group-header {
+    background-color: #ffebee;
+}
+
+.status-group.cancelled .group-header i {
+    color: #FF0000;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .map-layout {
+        flex-direction: column;
+    }
+
+    .delivery-sidebar {
+        width: 100%;
+        height: 300px;
+    }
+
+    .delivery-map {
+        height: 300px;
+    }
+}
+
+.plan-route-card .delivery-list {
+    max-height: 180px;
+    overflow-y: auto;
+    background: #f8fafc;
+    border: 1px solid #bdbdbd;
+    border-radius: 7px;
+    margin-bottom: 10px;
+    padding: 10px 12px;
+    box-sizing: border-box;
+}
+
+.plan-route-card .delivery-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 0.98rem;
+}
+
+.plan-route-card .delivery-item label {
+    font-weight: 400;
+    color: #333;
+    margin-bottom: 0;
+    cursor: pointer;
+}
+
+/* Plan Route Section Styles */
+.plan-route-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.plan-route-card {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+}
+
+.plan-route-card h2 {
+    color: #333;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-size: 1.5rem;
+}
+
+.plan-route-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.plan-route-card label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.plan-route-card input[type="number"],
+.plan-route-card input[type="date"] {
+    padding: 0.75rem;
+    border: 2px solid #e1e5e9;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.plan-route-card input[type="number"]:focus,
+.plan-route-card input[type="date"]:focus {
+    border-color: #4169E1;
+    outline: none;
+}
+
+.delivery-item-selectable {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid #e1e5e9;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    background: white;
+    transition: all 0.3s ease;
+}
+
+.delivery-item-selectable:hover {
+    border-color: #4169E1;
+    background: #f8f9ff;
+}
+
+.delivery-item-selectable input[type="checkbox"] {
+    margin-top: 2px;
+    transform: scale(1.2);
+}
+
+.delivery-item-selectable label {
+    flex: 1;
+    cursor: pointer;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.delivery-item-selectable strong {
+    color: #333;
+    font-weight: 600;
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    justify-content: center;
+}
+
+.form-actions button {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-actions .btn-primary {
+    background: #4169E1;
+    color: white;
+}
+
+.form-actions .btn-primary:hover {
+    background: #3151b0;
+    transform: translateY(-2px);
+}
+
+.form-actions .btn-success {
+    background: #32CD32;
+    color: white;
+}
+
+.form-actions .btn-success:hover {
+    background: #28a745;
+    transform: translateY(-2px);
+}
+
+/* Optimized Route Results */
+.optimized-route {
+    background: #f8f9ff;
+    border: 2px solid #4169E1;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-top: 2rem;
+}
+
+.route-summary {
+    margin-bottom: 1.5rem;
+}
+
+.route-summary h3 {
+    color: #333;
+    margin-bottom: 1rem;
+    text-align: center;
+    font-size: 1.3rem;
+}
+
+.route-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.stat i {
+    color: #4169E1;
+    font-size: 1.2rem;
+}
+
+.stat span {
+    font-weight: 600;
+    color: #333;
+}
+
+.route-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.route-step {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+}
+
+.route-step:hover {
+    transform: translateX(5px);
+}
+
+.step-number {
+    width: 40px;
+    height: 40px;
+    background: #4169E1;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.step-details {
+    flex: 1;
+}
+
+.step-address {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.25rem;
+}
+
+.step-time,
+.step-distance {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Vehicle Capacity Validation */
+.capacity-warning {
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    color: #856404;
+    padding: 0.75rem;
+    border-radius: 8px;
+    margin-top: 0.5rem;
+    display: none;
+}
+
+.capacity-warning.show {
+    display: block;
+}
+
+.capacity-warning i {
+    margin-right: 0.5rem;
+}
+
+/* Responsive Design for Plan Route */
+@media (max-width: 768px) {
+    .plan-route-card {
+        padding: 1.5rem;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .route-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .route-step {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+    }
+    
+    .step-number {
+        align-self: center;
+    }
+} 

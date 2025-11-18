@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Warehouse Orders</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/orders.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      <div class="nav-logo">WM</div>
+      <h1 class="nav-title">Warehouse Manager</h1>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">
+        <i class="fas fa-chart-line"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="inventory.html" class="nav-link">
+        <i class="fas fa-boxes"></i>
+        <span>Inventory</span>
+      </a>
+      <a href="orders.html" class="nav-link active">
+        <i class="fas fa-shopping-cart"></i>
+        <span>Orders</span>
+      </a>
+      <a href="delivery.html" class="nav-link">
+        <i class="fas fa-truck"></i>
+        <span>Delivery</span>
+      </a>
+      <a href="storage-unit.html" class="nav-link">
+        <i class="fas fa-warehouse"></i>
+        <span>Storage Units</span>
+      </a>
+      <a href="login.html" class="nav-link logout">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </a>
+    </div>
+  </nav>
+  
+  <main class="container">
+    <h2>Orders Management</h2>
+    
+    <div class="dashboard-cards">
+      <div class="card" id="pending-orders-count">Pending: --</div>
+      <div class="card" id="processing-orders-count">Processing: --</div>
+      <div class="card" id="delivered-orders-count">Delivered: --</div>
+      <div class="card" id="overdue-orders-count">Overdue: --</div>
+    </div>
+    
+    <!-- Add optimize picking button -->
+    <div class="order-controls">
+      <button id="optimizePickingBtn" class="btn-primary">
+        <i class="fas fa-route"></i> Optimize Picking Sequence
+      </button>
+    </div>
+
+    <div id="pickingSequence" class="picking-sequence"></div>
+    
+    <!-- Order Management Section -->
+    <div class="controls-section">
+      <h3 class="section-title">Order Actions</h3>
+      <div class="filter-controls">
+        <button class="btn btn-primary" id="getAllOrders">
+          <i class="fas fa-list"></i> All Orders
+        </button>
+        <button class="btn btn-warning" id="getOverdueOrders">
+          <i class="fas fa-exclamation-triangle"></i> Overdue
+        </button>
+        <button class="btn btn-info" id="getPrioritizedOrders">
+          <i class="fas fa-star"></i> Prioritized
+        </button>
+        <button class="btn btn-success" onclick="showAddOrderModal()">
+          <i class="fas fa-plus"></i> New Order
+        </button>
+      </div>
+      
+      <div class="filter-controls">
+        <select id="orderStatus" class="filter-select">
+          <option value="">All Statuses</option>
+          <option value="PENDING">Pending</option>
+          <option value="PROCESSING">Processing</option>
+          <option value="SHIPPED">Shipped</option>
+          <option value="DELIVERED">Delivered</option>
+          <option value="CANCELLED">Cancelled</option>
+        </select>
+        <button class="btn btn-secondary" id="filterByStatus">
+          <i class="fas fa-filter"></i> Filter
+        </button>
+        
+        <input type="text" id="searchCustomer" class="search-input" placeholder="Search by customer name...">
+        <button class="btn btn-secondary" id="searchByCustomer">
+          <i class="fas fa-search"></i> Search
+        </button>
+      </div>
+      
+      <div class="filter-controls">
+        <input type="text" id="orderNumber" class="search-input" placeholder="Find by order number...">
+        <button class="btn btn-secondary" id="findByOrderNumber">
+          <i class="fas fa-search"></i> Find
+        </button>
+      </div>
+    </div>
+    
+    <!-- Orders Table -->
+    <div class="table-container">
+      <h3 class="section-title">Orders List</h3>
+      <table id="ordersTable" class="data-table">
+        <thead>
+          <tr>
+            <th>Order #</th>
+            <th>Customer</th>
+            <th>Status</th>
+            <th>Order Date</th>
+            <th>Due Date</th>
+            <th>Priority</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="ordersTableBody">
+          <tr>
+            <td colspan="7" class="loading-message">Loading orders...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <!-- Order Details Modal -->
+    <div class="modal" id="order-details-modal">
+      <div class="modal-content">
+        <span class="close-modal" onclick="closeOrderDetailsModal()">&times;</span>
+        <h3>Order Details</h3>
+        <div id="orderInfo" class="order-info"></div>
+        <h4>Items</h4>
+        <table id="itemsTable" class="data-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Quantity</th>
+              <th>Unit Price</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="itemsTableBody"></tbody>
+        </table>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeOrderDetailsModal()">Close</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Add Order Modal -->
+    <div class="modal" id="add-order-modal">
+      <div class="modal-content">
+        <span class="close-modal" onclick="closeAddOrderModal()">&times;</span>
+        <h3>Create New Order</h3>
+        <form id="orderForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="customerName">Customer Name*</label>
+              <input type="text" id="customerName" required>
+            </div>
+            <div class="form-group">
+              <label for="customerAddress">Customer Address*</label>
+              <input type="text" id="customerAddress" required>
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="priority">Priority (1-5)*</label>
+              <input type="number" id="priority" min="1" max="5" value="3" required>
+            </div>
+            <div class="form-group">
+              <label for="dueDate">Due Date*</label>
+              <input type="datetime-local" id="dueDate" required>
+            </div>
+          </div>
+          
+          <h4>Order Items</h4>
+          <div id="orderItems" class="order-items">
+            <div class="item-row">
+              <select class="productId form-control" required>
+                <option value="">Select Product</option>
+              </select>
+              <input type="number" class="quantity form-control" placeholder="Qty" min="1" required>
+              <button type="button" class="btn btn-danger btn-sm item-remove" style="display:none">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+          </div>
+          
+          <div class="form-actions">
+            <button type="button" id="addItem" class="btn btn-secondary">
+              <i class="fas fa-plus"></i> Add Item
+            </button>
+            <button type="submit" class="btn btn-primary">Create Order</button>
+            <button type="button" class="btn btn-secondary" onclick="closeAddOrderModal()">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    
+    <!-- Update Status Modal -->
+    <div class="modal" id="update-status-modal">
+      <div class="modal-content">
+        <span class="close-modal" onclick="closeUpdateStatusModal()">&times;</span>
+        <h3>Update Order Status</h3>
+        <form id="updateStatusForm">
+          <input type="hidden" id="updateOrderId">
+          <div class="form-group">
+            <label for="newStatus">New Status*</label>
+            <select id="newStatus" class="form-control" required>
+              <option value="PENDING">Pending</option>
+              <option value="PROCESSING">Processing</option>
+              <option value="SHIPPED">Shipped</option>
+              <option value="DELIVERED">Delivered</option>
+              <option value="CANCELLED">Cancelled</option>
+            </select>
+          </div>
+          
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Update Status</button>
+            <button type="button" class="btn btn-secondary" onclick="closeUpdateStatusModal()">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="./js/common.js"></script>
+  <script src="./js/warehouse-algorithms.js"></script>
+  <script src="./js/orders.js"></script>
+</body>
+</html>

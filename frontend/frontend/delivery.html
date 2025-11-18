@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warehouse Management - Delivery System</title>
+    <link rel="stylesheet" href="css/delivery.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <style>
+    .btn-map {
+        display: inline-block;
+        margin-top: 4px;
+        padding: 4px 10px;
+        background: #4285F4;
+        color: #fff !important;
+        border-radius: 4px;
+        font-size: 0.95em;
+        text-decoration: none;
+        transition: background 0.2s;
+    }
+    .btn-map:hover {
+        background: #3367d6;
+    }
+    #routeMap { height: 400px; margin: 24px 0; border-radius: 8px; }
+    .btn-primary, .btn-success {
+        padding: 10px 18px;
+        border: none;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        margin: 0 8px;
+    }
+    .btn-primary { background: #3949ab; color: #fff; }
+    .btn-success { background: #43a047; color: #fff; }
+    #planRouteMap { height: 600px; width: 100%; }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+            <div class="nav-logo">WM</div>
+            <h1 class="nav-title">Warehouse Manager</h1>
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="inventory.html" class="nav-link">
+                <i class="fas fa-boxes"></i>
+                <span>Inventory</span>
+            </a>
+            <a href="orders.html" class="nav-link">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Orders</span>
+            </a>
+            <a href="delivery.html" class="nav-link active">
+                <i class="fas fa-truck"></i>
+                <span>Delivery</span>
+            </a>
+            <a href="storage-unit.html" class="nav-link">
+                <i class="fas fa-warehouse"></i>
+                <span>Storage Units</span>
+            </a>
+            <a href="login.html" class="nav-link logout">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>Delivery Management</h1>
+        
+        <div class="tabs">
+            <button class="tab-button active" onclick="openTab(event, 'deliveryPoints')">
+                <i class="fas fa-map-marker-alt"></i> Delivery Points
+            </button>
+            <button class="tab-button" onclick="openTab(event, 'deliveryRoutes')">
+                <i class="fas fa-route"></i> Delivery Routes
+            </button>
+            <button class="tab-button" onclick="openTab(event, 'planRoute')">
+                <i class="fas fa-map-signs"></i> Plan Route
+            </button>
+            <button class="tab-button" onclick="openTab(event, 'deliveryStatus')">
+                <i class="fas fa-truck-loading"></i> Delivery Status
+            </button>
+        </div>
+
+        <div id="optimizedBatches" class="optimized-batches"></div>
+
+        <!-- Delivery Points Tab -->
+        <div id="deliveryPoints" class="tab-content" style="display: block;">
+            <div class="content-header">
+                <h2><i class="fas fa-map-marker-alt"></i> Delivery Points Management</h2>
+                <div class="search-box">
+                    <input type="text" id="pointSearch" placeholder="Search points..." onkeyup="searchPoints()">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+
+            <div class="content-body">
+                <div class="form-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Add/Edit Delivery Point</h3>
+                        </div>
+                        <div class="card-body">
+                            <form id="deliveryPointForm">
+                                <div class="form-group">
+                                    <label for="name">Name:</label>
+                                    <input type="text" id="name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="address">Address:</label>
+                                    <input type="text" id="address" required>
+                                </div>
+                                <div class="form-group">
+                                    <button type="button" onclick="getCurrentLocation()" class="location-btn">
+                                        <i class="fas fa-map-marker-alt"></i> Get Current Location
+                                    </button>
+                                    <div id="locationStatus" class="location-status"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="isWarehouse">Is Warehouse:</label>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="isWarehouse">
+                                        <label for="isWarehouse"></label>
+                                    </div>
+                                </div>
+                                <div class="form-group warehouse-capacity" style="display: none;">
+                                    <label for="capacity">Capacity (if warehouse):</label>
+                                    <input type="number" id="capacity" min="0">
+                                </div>
+                                <div class="form-actions">
+                                    <button type="button" onclick="addDeliveryPoint()" class="primary-btn">
+                                        <i class="fas fa-plus"></i> Add Delivery Point
+                                    </button>
+                                    <button type="button" onclick="resetForm()" class="secondary-btn">
+                                        <i class="fas fa-undo"></i> Reset
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Delivery Points List</h3>
+                            <div class="card-actions">
+                                <button type="button" onclick="loadDeliveryPoints()" class="refresh-btn">
+                                    <i class="fas fa-sync-alt"></i>
+                                </button>
+                                <button type="button" onclick="exportDeliveryPoints()" class="export-btn">
+                                    <i class="fas fa-file-export"></i> Export
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-container">
+                                <table id="deliveryPointsTable">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Name</th>
+                                            <th>Address</th>
+                                            <th>Type</th>
+                                            <th>Capacity</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="deliveryPointsBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Delivery Routes Tab -->
+        <div id="deliveryRoutes" class="tab-content" style="display: none;">
+            <div class="content-header">
+                <h2><i class="fas fa-route"></i> Delivery Routes Management</h2>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" id="routeSearch" placeholder="Search routes..." onkeyup="searchRoutes()">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <button onclick="loadDeliveryRoutes()" class="refresh-btn">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+            </div>
+
+            <div class="content-body">
+                <div class="form-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Add/Edit Delivery Route</h3>
+                        </div>
+                        <div class="card-body">
+                            <form id="deliveryRouteForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="sourcePoint">Source Point:</label>
+                                        <select id="sourcePoint" required>
+                                            <option value="">Select Source Point</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="destinationPoint">Destination Point:</label>
+                                        <select id="destinationPoint" required>
+                                            <option value="">Select Destination Point</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="routeType">Route Type:</label>
+                                        <select id="routeType" required>
+                                            <option value="STANDARD">Standard</option>
+                                            <option value="EXPRESS">Express</option>
+                                            <option value="ECONOMY">Economy</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="distance">Distance (km):</label>
+                                        <input type="number" id="distance" step="0.01" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="estimatedTime">Estimated Time (hours):</label>
+                                        <input type="number" id="estimatedTime" step="0.1" required>
+                                    </div>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="button" onclick="addDeliveryRoute()" class="primary-btn">
+                                        <i class="fas fa-plus"></i> Add Route
+                                    </button>
+                                    <button type="button" onclick="calculateDistanceFromPoints()" class="secondary-btn">
+                                        <i class="fas fa-calculator"></i> Calculate Distance
+                                    </button>
+                                    <button type="button" onclick="resetRouteForm()" class="secondary-btn">
+                                        <i class="fas fa-undo"></i> Reset
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Delivery Routes List</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-container">
+                                <table id="deliveryRoutesTable">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Source</th>
+                                            <th>Destination</th>
+                                            <th>Distance</th>
+                                            <th>Time</th>
+                                            <th>Type</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="deliveryRoutesBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Delivery Status Tab -->
+        <div id="deliveryStatus" class="tab-content" style="display: none;">
+            <div class="content-header">
+                <h2><i class="fas fa-truck-loading"></i> Active Deliveries</h2>
+                <div class="header-actions">
+                    <button onclick="refreshAllData()" class="refresh-btn">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+            </div>
+
+            <div class="content-body">
+                <div class="map-container">
+                    <div id="deliveryMap"></div>
+                    <div class="map-controls">
+                        <button onclick="zoomToAllDeliveries()" class="map-btn">
+                            <i class="fas fa-expand"></i> Show All
+                        </button>
+                        <button onclick="toggleTrafficLayer()" class="map-btn">
+                            <i class="fas fa-traffic-light"></i> Traffic
+                        </button>
+                    </div>
+                </div>
+
+                <div class="delivery-list">
+                    <div class="status-groups">
+                        <div class="status-group pending">
+                            <div class="group-header" onclick="toggleGroup(this)">
+                                <i class="fas fa-clock"></i>
+                                <h4>Pending</h4>
+                                <span class="count">0</span>
+                            </div>
+                            <div class="group-content"></div>
+                        </div>
+                        <div class="status-group in-progress">
+                            <div class="group-header" onclick="toggleGroup(this)">
+                                <i class="fas fa-truck"></i>
+                                <h4>In Progress</h4>
+                                <span class="count">0</span>
+                            </div>
+                            <div class="group-content"></div>
+                        </div>
+                        <div class="status-group delivered">
+                            <div class="group-header" onclick="toggleGroup(this)">
+                                <i class="fas fa-check-circle"></i>
+                                <h4>Delivered</h4>
+                                <span class="count">0</span>
+                            </div>
+                            <div class="group-content"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Plan Route Tab -->
+        <div id="planRoute" class="tab-content" style="display: none;">
+            <div class="content-header">
+                <h2><i class="fas fa-map-signs"></i> Plan Delivery Route</h2>
+            </div>
+
+            <div class="content-body">
+                <div class="plan-route-wrapper" style="display: flex; gap: 32px; align-items: flex-start;">
+                    <div class="plan-route-card" style="flex: 1 1 0; min-width: 340px;">
+                        <h2>Plan Delivery Route</h2>
+                        <form>
+                            <label for="vehicleVolume">Maximum Volume (m³)</label>
+                            <input type="number" id="vehicleVolume" placeholder="Enter max volume">
+
+                            <label for="vehicleWeight">Maximum Weight (kg)</label>
+                            <input type="number" id="vehicleWeight" placeholder="Enter max weight">
+
+                            <label>Deliveries</label>
+                            <div class="delivery-list" id="deliverySelectionList">
+                                <!-- JS will populate delivery checkboxes here -->
+                            </div>
+                            <small style="display:block;margin-bottom:12px;color:#888;">
+                                Select one or more deliveries. The system will automatically choose the best algorithm based on the number of deliveries.
+                            </small>
+
+                            <label for="deliveryDate">Delivery Date</label>
+                            <input type="date" id="deliveryDate">
+
+                            <div class="form-actions">
+                                <button type="button" class="btn-primary" onclick="optimizeSelectedRoute()">
+                                    <i class="fas fa-route"></i> Optimize Route
+                                </button>
+                                <button type="button" class="btn-success" onclick="saveDeliveryRoute()">
+                                    <i class="fas fa-save"></i> Save Route
+                                </button>
+                            </div>
+                        </form>
+                        
+                        <!-- Optimized Route Results Container -->
+                        <div id="optimizedRouteContainer" class="optimized-route" style="display: none;">
+                            <!-- Optimized route results will be displayed here -->
+                        </div>
+                        
+                        <hr style="margin:32px 0;">
+                        <h3 style="text-align:center;">Live Algorithm Demo (Dehradun)</h3>
+                        <div style="display:flex;justify-content:center;gap:16px;margin-bottom:16px;">
+                            <button onclick="runDijkstraDemo()" class="btn-primary">Show Dijkstra Path</button>
+                        </div>
+                        <div id="routeMap" style="height: 400px; margin: 24px 0; border-radius: 8px;"></div>
+                        <button type="button" class="btn-primary" onclick="showMSTOnMap()">Show MST (Demo)</button>
+                        <div id="mstMap" style="height: 400px; margin: 24px 0; border-radius: 8px;"></div>
+                    </div>
+                    <div id="planRouteMapContainer" style="flex: 1 1 0; min-width: 340px; max-width: 600px;">
+                        <div id="planRouteMap" style="height: 600px; width: 100%; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast-container"></div>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="./js/common.js"></script>
+    <script src="./js/warehouse-algorithms.js"></script>
+    <script src="./js/delivery.js"></script>
+    <script src="./js/test.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // your event listener code here
+    });
+
+    async function generateMSTForSelectedOrders() {
+        // Gather selected order delivery locations
+        const selectedOrderIds = [...document.querySelectorAll('#deliverySelectionList input[type=checkbox]:checked')]
+            .map(cb => cb.value);
+
+        // Fetch order details (including lat/lng) from your API
+        const response = await fetch(`/api/orders/locations?ids=${selectedOrderIds.join(',')}`);
+        const locations = await response.json();
+
+        // Call MST endpoint
+        const mstResponse = await fetch('/api/delivery/routing/minimum-spanning-tree', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(locations)
+        });
+        const mst = await mstResponse.json();
+
+        // Display MST (edges, total distance, etc.)
+        displayMST(mst);
+    }
+
+    function displayMST(mst) {
+        const container = document.getElementById('mstResult');
+        container.innerHTML = `
+            <h3>Minimum Spanning Tree</h3>
+            <ul>
+                ${mst.mstEdges.map(edge => `<li>From ${edge.source} to ${edge.destination} (Distance: ${edge.weight.toFixed(2)} km)</li>`).join('')}
+            </ul>
+            <p><b>Total Distance:</b> ${mst.totalDistance.toFixed(2)} km</p>
+        `;
+    }
+
+    function renderDeliveryItem(order) {
+        // order.address or order.latitude/order.longitude
+        let mapUrl = order.latitude && order.longitude
+            ? `https://www.google.com/maps?q=${order.latitude},${order.longitude}`
+            : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(order.customerAddress)}`;
+
+        return `
+            <div class="delivery-item">
+                <input type="checkbox" id="order${order.id}" name="deliveries" value="${order.id}">
+                <label for="order${order.id}">
+                    <b>Order #${order.id} - ${order.customerName}</b><br>
+                    Address: ${order.customerAddress}<br>
+                    Volume: ${order.volume} m³, Weight: ${order.weight} kg<br>
+                    <a href="${mapUrl}" target="_blank" class="btn-map">View on Google Maps</a>
+                </label>
+            </div>
+        `;
+    }
+
+    // Hardcoded demo locations in Dehradun
+    const demoLocations = [
+        {id: 1, address: "Raipur, Dehradun", latitude: 30.3256, longitude: 78.0410},
+        {id: 2, address: "Clean Town, Dehradun", latitude: 30.3165, longitude: 78.0322},
+        {id: 3, address: "Prem Nagar, Dehradun", latitude: 30.3542, longitude: 77.9470},
+        {id: 4, address: "Subhash Nagar, Dehradun", latitude: 30.3342, longitude: 78.0517},
+        {id: 5, address: "Sahastradhara Road, Dehradun", latitude: 30.3872, longitude: 78.1317}
+    ];
+    const demoMSTEdges = [
+        {source: 1, destination: 2, weight: 1.2},
+        {source: 2, destination: 3, weight: 2.1},
+        {source: 2, destination: 4, weight: 1.5},
+        {source: 4, destination: 5, weight: 3.2}
+    ];
+
+    function showDijkstraPath(locations) {
+        if (window.routeMap) {
+            window.routeMap.off();
+            window.routeMap.remove();
+            window.routeMap = null;
+        }
+        window.routeMap = L.map('routeMap').setView([30.33, 78.04], 12);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(window.routeMap);
+        const latlngs = [];
+        locations.forEach(loc => {
+            latlngs.push([loc.latitude, loc.longitude]);
+            L.marker([loc.latitude, loc.longitude]).addTo(window.routeMap)
+                .bindPopup(`<b>${loc.address}</b>`);
+        });
+        L.polyline(latlngs, {color: 'red', weight: 4}).addTo(window.routeMap);
+        window.routeMap.fitBounds(latlngs, {padding: [30, 30]});
+    }
+
+    function showKruskalMST(locations, mstEdges) {
+        if (window.routeMap) {
+            window.routeMap.off();
+            window.routeMap.remove();
+            window.routeMap = null;
+        }
+        window.routeMap = L.map('routeMap').setView([30.33, 78.04], 12);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(window.routeMap);
+        locations.forEach(loc => {
+            L.marker([loc.latitude, loc.longitude]).addTo(window.routeMap)
+                .bindPopup(`<b>${loc.address}</b>`);
+        });
+        mstEdges.forEach(edge => {
+            const src = locations.find(l => l.id === edge.source);
+            const dst = locations.find(l => l.id === edge.destination);
+            if (src && dst) {
+                L.polyline([[src.latitude, src.longitude], [dst.latitude, dst.longitude]], {
+                    color: 'blue', weight: 4, opacity: 0.7
+                }).addTo(window.routeMap);
+            }
+        });
+        const latlngs = locations.map(loc => [loc.latitude, loc.longitude]);
+        window.routeMap.fitBounds(latlngs, {padding: [30, 30]});
+    }
+
+    function runDijkstraDemo() {
+        showDijkstraPath(demoLocations);
+    }
+    function runKruskalDemo() {
+        showKruskalMST(demoLocations, demoMSTEdges);
+    }
+
+    // Hypothetical locations in Dehradun
+    const mstDemoLocations = [
+        {id: 1, name: "Clock Tower", latitude: 30.3256, longitude: 78.0437},
+        {id: 2, name: "ISBT", latitude: 30.2900, longitude: 78.0535},
+        {id: 3, name: "Rajpur Road", latitude: 30.3547, longitude: 78.0800},
+        {id: 4, name: "Prem Nagar", latitude: 30.3542, longitude: 77.9470},
+        {id: 5, name: "Sahastradhara", latitude: 30.3872, longitude: 78.1317},
+        {id: 6, name: "Subhash Nagar", latitude: 30.3342, longitude: 78.0517}
+    ];
+    // Hardcoded MST edges (by index in mstDemoLocations)
+    const mstDemoEdges = [
+        {source: 0, dest: 1}, // Clock Tower - ISBT
+        {source: 0, dest: 2}, // Clock Tower - Rajpur Road
+        {source: 0, dest: 5}, // Clock Tower - Subhash Nagar
+        {source: 2, dest: 4}, // Rajpur Road - Sahastradhara
+        {source: 0, dest: 3}  // Clock Tower - Prem Nagar
+    ];
+    function showMSTOnMap() {
+        if (window.mstMap) {
+            window.mstMap.off();
+            window.mstMap.remove();
+            window.mstMap = null;
+        }
+        window.mstMap = L.map('mstMap').setView([30.33, 78.04], 12);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(window.mstMap);
+        // Add markers
+        mstDemoLocations.forEach(loc => {
+            L.marker([loc.latitude, loc.longitude]).addTo(window.mstMap)
+                .bindPopup(`<b>${loc.name}</b>`);
+        });
+        // Draw MST edges
+        mstDemoEdges.forEach(edge => {
+            const src = mstDemoLocations[edge.source];
+            const dst = mstDemoLocations[edge.dest];
+            L.polyline([[src.latitude, src.longitude], [dst.latitude, dst.longitude]], {
+                color: 'blue', weight: 4, opacity: 0.7
+            }).addTo(window.mstMap);
+        });
+        // Fit map to markers
+        const latlngs = mstDemoLocations.map(loc => [loc.latitude, loc.longitude]);
+        window.mstMap.fitBounds(latlngs, {padding: [30, 30]});
+    }
+
+    function showPlanRouteMapWithTestLocations() {
+        // Only show map if Plan Route tab is visible
+        const planRouteTab = document.getElementById('planRoute');
+        if (!planRouteTab || planRouteTab.style.display === 'none') return;
+        let mapDiv = document.getElementById('planRouteMap');
+        if (!mapDiv) return;
+        // Remove any previous map instance
+        if (window.planRouteMapInstance) {
+            window.planRouteMapInstance.off();
+            window.planRouteMapInstance.remove();
+            window.planRouteMapInstance = null;
+        }
+        window.planRouteMapInstance = L.map('planRouteMap').setView([30.33, 78.04], 12);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(window.planRouteMapInstance);
+        // Add markers from test.js dehradunOrders
+        if (window.dehradunOrders) {
+            dehradunOrders.forEach(loc => {
+                L.marker([loc.lat, loc.lng]).addTo(window.planRouteMapInstance)
+                    .bindPopup(`<b>${loc.name}</b>`);
+            });
+            // Fit map to markers
+            const latlngs = dehradunOrders.map(loc => [loc.lat, loc.lng]);
+            window.planRouteMapInstance.fitBounds(latlngs, {padding: [30, 30]});
+        }
+    }
+
+    // Show map when Plan Route tab is opened
+    function patchPlanRouteTab() {
+        const tabButtons = document.querySelectorAll('.tab-button');
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (this.textContent.includes('Plan Route')) {
+                    setTimeout(showPlanRouteMapWithTestLocations, 200);
+                }
+            });
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        patchPlanRouteTab();
+        // If Plan Route is default, show map immediately
+        if (document.getElementById('planRoute').style.display !== 'none') {
+            setTimeout(showPlanRouteMapWithTestLocations, 200);
+        }
+    });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Storage Units</title>
+    <link rel="stylesheet" href="./css/storage-unit.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+            <div class="nav-logo">WM</div>
+            <h1 class="nav-title">Warehouse Manager</h1>
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="inventory.html" class="nav-link">
+                <i class="fas fa-boxes"></i>
+                <span>Inventory</span>
+            </a>
+            <a href="orders.html" class="nav-link">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Orders</span>
+            </a>
+            <a href="delivery.html" class="nav-link">
+                <i class="fas fa-truck"></i>
+                <span>Delivery</span>
+            </a>
+            <a href="storage-unit.html" class="nav-link active">
+                <i class="fas fa-warehouse"></i>
+                <span>Storage Units</span>
+            </a>
+            <a href="login.html" class="nav-link logout">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>Storage Units Management</h1>
+        
+        <div class="storage-controls">
+            <button id="addStorageBtn" class="btn-primary">Add New Storage Unit</button>
+            <button id="refreshBtn" class="btn-secondary">Refresh Data</button>
+            <button id="optimizeStorageBtn" class="btn-primary">
+                <i class="fas fa-magic"></i> Optimize Storage
+            </button>
+        </div>
+
+        <div class="storage-form-container" id="storageFormContainer">
+            <form id="storageUnitForm">
+                <h3>Add Storage Unit</h3>
+
+                <!-- Hidden input for internal ID -->
+                <input type="hidden" id="id" name="id">
+                
+                  <div class="form-group">
+                    <label for="unit-id">unit-id:</label>
+                    <input type="text" id="unitId" name="unitId" required>
+
+                </div>
+                <div class="form-group">
+                    <label for="aisle">Aisle:</label>
+                    <input type="text" id="aisle" name="aisle" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="rack">Rack:</label>
+                    <input type="text" id="rack" name="rack" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="zone">Zone:</label>
+                    <input type="text" id="zone" name="zone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="maxVolume">Maximum Volume (m³):</label>
+                    <input type="number" id="maxVolume" name="maxVolume" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="currentVolume">Current Volume (m³):</label>
+                    <input type="number" id="currentVolume" name="currentVolume" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="maxWeight">Maximum Weight (kg):</label>
+                    <input type="number" id="maxWeight" name="maxWeight" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="currentWeight">Current Weight (kg):</label>
+                    <input type="number" id="currentWeight" name="currentWeight" step="0.01" required>
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <label for="availability">
+                        <input type="checkbox" id="availability" name="availability" checked>
+                        Available
+                    </label>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Save</button>
+                    <button type="button" id="cancelBtn" class="btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="storage-list-container">
+            <table id="storageUnitsTable">
+                <thead>
+                    <tr>
+                        <th>Unit ID</th>
+                        <th>Aisle</th>
+                        <th>Rack</th>
+                        <th>Zone</th>
+                        <th>Availability</th>
+                        <th>Current Vol (m³)</th>
+                        <th>Max Vol (m³)</th>
+                        <th>Current Weight (kg)</th>
+                        <th>Max Weight (kg)</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="storageUnitsList">
+                    <!-- Storage units will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <div id="messageContainer" class="message-container"></div>
+
+    <script src="./js/common.js"></script>
+    <script src="./js/warehouse-algorithms.js"></script>
+    <script src="./js/storage-unit.js"></script>
+</body>
+</html>

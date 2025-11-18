@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory - Warehouse Management System</title>
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/inventory.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      <div class="nav-logo">WM</div>
+      <h1 class="nav-title">Warehouse Manager</h1>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">
+        <i class="fas fa-chart-line"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="inventory.html" class="nav-link active">
+        <i class="fas fa-boxes"></i>
+        <span>Inventory</span>
+      </a>
+      <a href="orders.html" class="nav-link">
+        <i class="fas fa-shopping-cart"></i>
+        <span>Orders</span>
+      </a>
+      <a href="delivery.html" class="nav-link">
+        <i class="fas fa-truck"></i>
+        <span>Delivery</span>
+      </a>
+      <a href="storage-unit.html" class="nav-link">
+        <i class="fas fa-warehouse"></i>
+        <span>Storage Units</span>
+      </a>
+      <a href="login.html" class="nav-link logout">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="main-container">
+    <div class="page-header">
+      <div class="header-content">
+        <h1><i class="fas fa-boxes"></i> Inventory Management</h1>
+        <p>View and manage your warehouse inventory by storage unit</p>
+      </div>
+      <div class="header-actions">
+        <a href="storage-unit.html" class="btn btn-primary">
+          <i class="fas fa-plus"></i> Add to Storage Unit
+        </a>
+      </div>
+    </div>
+
+    <div class="content-wrapper">
+      <div class="filters-section">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Search storage units or items...">
+        </div>
+        <div class="filter-options">
+          <select id="zoneFilter">
+            <option value="">All Zones</option>
+            <option value="A">Zone A</option>
+            <option value="B">Zone B</option>
+            <option value="C">Zone C</option>
+          </select>
+          <select id="capacityFilter">
+            <option value="">All Capacities</option>
+            <option value="available">Available Space</option>
+            <option value="full">Nearly Full</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="storage-units-container" class="storage-units-container">
+        <!-- Storage units will be dynamically added here -->
+      </div>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/inventory.js"></script>
+</body>
+</html>
